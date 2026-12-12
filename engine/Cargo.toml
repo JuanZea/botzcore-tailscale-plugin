@@ -1,0 +1,24 @@
+[package]
+name = "botzcore-plugin-tailscale"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# One program with a fixed name, so `botzcore plugin pack` and the release workflow find it without asking cargo.
+[[bin]]
+name = "engine"
+path = "src/main.rs"
+
+# A workspace of its own, whatever folder it is in.
+[workspace]
+
+[dependencies]
+botzcore-plugin = { path = "kit" }
+
+# What is given to a person: small, and with nothing in it that tells how it is made.
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "z"
+panic = "abort"
