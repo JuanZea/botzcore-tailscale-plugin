@@ -105,6 +105,8 @@ function page(into: HTMLElement, kit: Kit) {
 		// Its program could not be asked: nothing is known of Tailscale there, and why is said below it.
 		if (stood.wrong && stood.found === undefined) return 'No se pudo preguntar a esta máquina cómo está Tailscale.';
 		if (stood.found === false) return el('span', {}, 'Tailscale no está instalado en esta máquina. ', link('https://tailscale.com/download', 'Instálalo ↗'));
+		// It answered something that is not its status: what it said is below, and it does not say Tailscale is off.
+		if (!stood.running && !stood.state) return 'Tailscale no contestó cómo está en esta máquina.';
 		if (!stood.running) return `Tailscale está ${stood.state === 'NeedsLogin' ? 'sin iniciar sesión' : 'apagado'} en esta máquina.`;
 		if (!stood.name) return 'Esta máquina no tiene nombre en tu tailnet.';
 		if (!stood.https) return el('span', {}, 'Tu tailnet no tiene activados los certificados HTTPS, que hacen falta para que botzcore llegue a ella. ', link('https://login.tailscale.com/admin/dns', 'Actívalos ↗'));

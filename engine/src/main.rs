@@ -53,6 +53,9 @@ fn run(words: &[&str]) -> Result<Ran, String> {
     let program = tailscale().ok_or("Tailscale no está instalado en esta máquina.")?;
     let mut child = Command::new(program)
         .args(words)
+        // On macOS the app's own binary is also its command, and it tells which to be by the terminal it finds: run
+        // from the engine there is none, so it would try to open its window and fail. This tells it to be the command.
+        .env("TAILSCALE_BE_CLI", "1")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
