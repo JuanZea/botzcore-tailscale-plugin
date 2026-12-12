@@ -2,5 +2,5 @@
 	"id": "tailscale",
 	"name": "Tailscale",
 	"description": "Une tus máquinas por tu tailnet: se hablan directo entre ellas, y las mudanzas van rápidas.",
-	"version": "0.1.0"
+	"version": "0.1.1"
 }

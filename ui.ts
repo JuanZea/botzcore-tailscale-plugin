@@ -84,7 +84,7 @@ html[data-theme='dark'] .ts { ${dark} }
 .ts-pill::before { content: ''; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--ts-muted); }
 .ts-pill.ts-on::before { background: var(--ts-green); }
 `;
-/** Tailscale's mark, as in icon.svg. */
+/** Tailscale's mark, the dots of icon.svg without its tile: inline, in the page's own colour, which follows its theme. */
 const mark = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="4" cy="4" r="2.4" opacity=".25"/><circle cx="12" cy="4" r="2.4" opacity=".25"/><circle cx="20" cy="4" r="2.4" opacity=".25"/><circle cx="4" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="20" cy="12" r="2.4"/><circle cx="4" cy="20" r="2.4" opacity=".25"/><circle cx="12" cy="20" r="2.4"/><circle cx="20" cy="20" r="2.4" opacity=".25"/></svg>`;
 
 /** Its own page: the whole of it under botzcore's bar, in Tailscale's look. */
