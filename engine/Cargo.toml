@@ -14,6 +14,7 @@ path = "src/main.rs"
 
 [dependencies]
 botzcore-plugin = { path = "kit" }
+serde_json = "1"
 
 # What is given to a person: small, and with nothing in it that tells how it is made.
 [profile.release]
