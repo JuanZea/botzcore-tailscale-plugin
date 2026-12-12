@@ -102,6 +102,8 @@ function page(into: HTMLElement, kit: Kit) {
 	/** What stops a machine from being connected, said for the person; nothing, where nothing does. */
 	function stopping({ stood }: Of): Child {
 		if (!stood) return 'Mirando cómo está…';
+		// Its program could not be asked: nothing is known of Tailscale there, and why is said below it.
+		if (stood.wrong && stood.found === undefined) return 'No se pudo preguntar a esta máquina cómo está Tailscale.';
 		if (stood.found === false) return el('span', {}, 'Tailscale no está instalado en esta máquina. ', link('https://tailscale.com/download', 'Instálalo ↗'));
 		if (!stood.running) return `Tailscale está ${stood.state === 'NeedsLogin' ? 'sin iniciar sesión' : 'apagado'} en esta máquina.`;
 		if (!stood.name) return 'Esta máquina no tiene nombre en tu tailnet.';
